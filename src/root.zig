@@ -350,10 +350,9 @@ pub const Buttons = struct {
     e: bool,
     w: bool,
     n: bool,
-    menu: bool,
 
     pub fn any(self: Buttons) bool {
-        return self.s or self.e or self.w or self.n or self.menu;
+        return self.s or self.e or self.w or self.n;
     }
 
     pub fn justPressed(self: Buttons, prev: Buttons) Buttons {
@@ -362,7 +361,6 @@ pub const Buttons = struct {
             .e = self.e and !prev.e,
             .w = self.w and !prev.w,
             .n = self.n and !prev.n,
-            .menu = self.menu and !prev.menu,
         };
     }
 
@@ -372,7 +370,6 @@ pub const Buttons = struct {
             .e = !self.e and prev.e,
             .w = !self.w and prev.w,
             .n = !self.n and prev.n,
-            .menu = !self.menu and prev.menu,
         };
     }
 
@@ -382,7 +379,6 @@ pub const Buttons = struct {
             .e = self.e and prev.e,
             .w = self.w and prev.w,
             .n = self.n and prev.n,
-            .menu = self.menu and prev.menu,
         };
     }
 };
@@ -833,7 +829,6 @@ pub fn readButtons(p: Peer) Buttons {
         .e = (raw >> 1) & 1 != 0,
         .w = (raw >> 2) & 1 != 0,
         .n = (raw >> 3) & 1 != 0,
-        .menu = (raw >> 4) & 1 != 0,
     };
 }
 
