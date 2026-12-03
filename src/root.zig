@@ -600,6 +600,22 @@ pub fn setColor(c: Color, v: RGB) void {
     bindings.set_color(@backingInt(c), v.r, v.g, v.b);
 }
 
+/// Replace a color on the screen/canvas with another color.
+///
+/// Only affects pixels currently present on the screen.
+/// Does not affect future drawing operations or the color palette.
+pub fn replaceColor(c1: Color, c2: Color) void {
+    bindings.replace_color(@backingInt(c1), @backingInt(c2));
+}
+
+/// Swap two colors on the screen/canvas.
+///
+/// Only affects pixels currently present on the screen.
+/// Does not affect future drawing operations or the color palette.
+pub fn swapColors(c1: Color, c2: Color) void {
+    bindings.swap_colors(@backingInt(c1), @backingInt(c2));
+}
+
 /// Set a single point (1 pixel is scaling is 1) on the frame.
 pub fn drawPoint(p: Point, c: Color) void {
     bindings.draw_point(p.x, p.y, @backingInt(c));
